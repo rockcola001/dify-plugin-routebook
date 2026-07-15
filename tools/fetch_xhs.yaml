@@ -1,0 +1,33 @@
+identity:
+  name: fetch_xhs
+  author: rockcola001
+  label:
+    en_US: Fetch Xiaohongshu
+    zh_Hans: 抓取小红书
+description:
+  human:
+    en_US: Fetch Xiaohongshu post text and images from a shared link or copied text.
+    zh_Hans: 从小红书链接或复制文案中抓取正文和图片。
+  llm: Fetch Xiaohongshu post content from a shared URL or copied share text.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: input
+    type: string
+    required: true
+    label:
+      en_US: Link or Text
+      zh_Hans: 链接或文本
+    human_description:
+      en_US: Xiaohongshu link or copied share text.
+      zh_Hans: 小红书链接或复制分享文案。
+    llm_description: Xiaohongshu URL, short link, or pasted share text.
+    form: llm
+extra:
+  python:
+    source: tools/fetch_xhs.py

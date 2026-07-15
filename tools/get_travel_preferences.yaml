@@ -1,0 +1,22 @@
+identity:
+  name: get_travel_preferences
+  author: rockcola001
+  label:
+    en_US: Get Travel Preferences
+    zh_Hans: 获取出行偏好
+description:
+  human:
+    en_US: Get the current user's travel preferences.
+    zh_Hans: 获取当前用户的出行偏好。
+  llm: Read the current user's travel preferences for personalized route planning.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+extra:
+  python:
+    source: tools/get_travel_preferences.py

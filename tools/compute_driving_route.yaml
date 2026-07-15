@@ -1,0 +1,44 @@
+identity:
+  name: compute_driving_route
+  author: rockcola001
+  label:
+    en_US: Compute Driving Route
+    zh_Hans: 计算驾车路线
+description:
+  human:
+    en_US: Compute driving distance and duration for two or more points.
+    zh_Hans: 计算两个或多个点之间的驾车距离和时长。
+  llm: Compute driving distance and duration. Points must be real coordinates, POI IDs from search_poi, or resolvable place names.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: points_json
+    type: string
+    required: true
+    label:
+      en_US: Points JSON
+      zh_Hans: 点位 JSON
+    human_description:
+      en_US: JSON array of route points.
+      zh_Hans: 路线点位 JSON 数组。
+    llm_description: JSON array. Each item may contain lat and lng, or poiId, or name plus optional city.
+    form: llm
+  - name: simplified
+    type: boolean
+    required: false
+    label:
+      en_US: Simplified
+      zh_Hans: 精简结果
+    human_description:
+      en_US: Return summaries only when true.
+      zh_Hans: 为 true 时只返回汇总信息。
+    llm_description: Optional. Defaults to true. Set false only when full route coordinates are needed.
+    form: llm
+extra:
+  python:
+    source: tools/compute_driving_route.py

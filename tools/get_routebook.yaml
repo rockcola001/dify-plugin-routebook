@@ -1,0 +1,33 @@
+identity:
+  name: get_routebook
+  author: rockcola001
+  label:
+    en_US: Get RouteBook
+    zh_Hans: 读取路书
+description:
+  human:
+    en_US: Read a RouteBook by ID.
+    zh_Hans: 根据 ID 读取路书详情。
+  llm: Read full routebook details, including days, spots, POI details, and driving legs.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: routebookId
+    type: string
+    required: true
+    label:
+      en_US: RouteBook ID
+      zh_Hans: 路书 ID
+    human_description:
+      en_US: RouteBook ID to read.
+      zh_Hans: 要读取的路书 ID。
+    llm_description: The routebook ID returned by list_routebooks or create_routebook.
+    form: llm
+extra:
+  python:
+    source: tools/get_routebook.py

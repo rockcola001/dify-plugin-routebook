@@ -1,0 +1,32 @@
+version: 0.0.1
+type: plugin
+author: rockcola001
+name: routebook
+label:
+  en_US: RouteBook
+  zh_Hans: AI自驾喵路书
+description:
+  en_US: RouteBook planning and editing tools backed by the RouteBook MCP server.
+  zh_Hans: 基于 RouteBook MCP 服务的路书查询、规划和编辑工具。
+icon: icon.svg
+resource:
+  memory: 67108864
+  permission: {}
+plugins:
+  tools:
+    - provider/routebook.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+minimum_dify_version: 1.9.0
+created_at: 2026-07-15T21:30:00+08:00
+privacy: PRIVACY.md
+verified: false
+tags:
+  - travel

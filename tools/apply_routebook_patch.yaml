@@ -1,0 +1,39 @@
+identity:
+  name: apply_routebook_patch
+  author: rockcola001
+  label:
+    en_US: Apply RouteBook Patch
+    zh_Hans: 修改路书结构
+description:
+  human:
+    en_US: Apply a limited structural patch to a RouteBook.
+    zh_Hans: 对路书结构执行受限修改。
+  llm: >
+    Apply routebook patch operations such as add_day, update_day, delete_day, add_spot,
+    update_spot, delete_spot, update_spot_note, and reorder_day_spots. Use get_routebook first
+    when spot or day IDs are needed.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: payload_json
+    type: string
+    required: true
+    label:
+      en_US: Patch JSON
+      zh_Hans: 补丁 JSON
+    human_description:
+      en_US: JSON object matching the apply_routebook_patch schema.
+      zh_Hans: 符合 apply_routebook_patch schema 的 JSON 对象。
+    llm_description: >
+      JSON object with routebookId, operations array, and optional reason. Operations are limited
+      to add_day, update_day, delete_day, add_spot, update_spot, delete_spot, update_spot_note,
+      and reorder_day_spots.
+    form: llm
+extra:
+  python:
+    source: tools/apply_routebook_patch.py

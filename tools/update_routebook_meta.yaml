@@ -1,0 +1,33 @@
+identity:
+  name: update_routebook_meta
+  author: rockcola001
+  label:
+    en_US: Update RouteBook Metadata
+    zh_Hans: 更新路书信息
+description:
+  human:
+    en_US: Update basic RouteBook metadata.
+    zh_Hans: 更新路书基础信息。
+  llm: Update routebook title, origin, destination, startDate, notes, budget, or coverUrl.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: payload_json
+    type: string
+    required: true
+    label:
+      en_US: Metadata JSON
+      zh_Hans: 基础信息 JSON
+    human_description:
+      en_US: JSON object matching the update_routebook_meta schema.
+      zh_Hans: 符合 update_routebook_meta schema 的 JSON 对象。
+    llm_description: JSON object with routebookId plus fields to update, such as title, origin, destination, startDate, notes, budget, or coverUrl.
+    form: llm
+extra:
+  python:
+    source: tools/update_routebook_meta.py

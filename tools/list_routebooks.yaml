@@ -1,0 +1,44 @@
+identity:
+  name: list_routebooks
+  author: rockcola001
+  label:
+    en_US: List RouteBooks
+    zh_Hans: 查询我的路书
+description:
+  human:
+    en_US: List the current user's RouteBooks.
+    zh_Hans: 查询当前用户的路书列表。
+  llm: List the current user's RouteBooks. Use this before reading or editing a user's saved routebooks.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Maximum number of routebooks to return.
+      zh_Hans: 最多返回的路书数量。
+    llm_description: Optional page size from 1 to 50.
+    form: llm
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+      zh_Hans: 游标
+    human_description:
+      en_US: Pagination cursor from the previous result.
+      zh_Hans: 上一页结果返回的分页游标。
+    llm_description: Optional pagination cursor returned by a previous list_routebooks call.
+    form: llm
+extra:
+  python:
+    source: tools/list_routebooks.py

@@ -1,0 +1,35 @@
+identity:
+  name: create_routebook
+  author: rockcola001
+  label:
+    en_US: Create RouteBook
+    zh_Hans: 创建路书
+description:
+  human:
+    en_US: Create a new RouteBook draft.
+    zh_Hans: 创建新的路书草稿。
+  llm: Create a routebook from structured JSON. Use search_poi first and pass real poiId, lat, and lng for each spot.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: payload_json
+    type: string
+    required: true
+    label:
+      en_US: RouteBook JSON
+      zh_Hans: 路书 JSON
+    human_description:
+      en_US: JSON object matching the create_routebook schema.
+      zh_Hans: 符合 create_routebook schema 的 JSON 对象。
+    llm_description: >
+      JSON object with title, origin, destination, optional startDate, notes, source, and days.
+      Each day has title, optional summary, and spots. Each spot needs name, lat, lng, and poiId from search_poi.
+    form: llm
+extra:
+  python:
+    source: tools/create_routebook.py

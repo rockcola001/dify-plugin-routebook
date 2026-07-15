@@ -1,0 +1,35 @@
+identity:
+  name: set_travel_preferences
+  author: rockcola001
+  label:
+    en_US: Set Travel Preferences
+    zh_Hans: 设置出行偏好
+description:
+  human:
+    en_US: Partially update the current user's travel preferences.
+    zh_Hans: 部分更新当前用户的出行偏好。
+  llm: Update travel preferences when the user explicitly asks to save or change preferences.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: preferences_json
+    type: string
+    required: true
+    label:
+      en_US: Preferences JSON
+      zh_Hans: 偏好 JSON
+    human_description:
+      en_US: Partial travel preferences JSON object.
+      zh_Hans: 部分出行偏好 JSON 对象。
+    llm_description: >
+      JSON object containing the preferences fields to update. Fields may include companions,
+      pace, budgetLevel, maxDriveHours, accommodation, vehicleType, rangeKm, interests, and extraNotes.
+    form: llm
+extra:
+  python:
+    source: tools/set_travel_preferences.py

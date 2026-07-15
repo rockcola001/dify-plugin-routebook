@@ -1,0 +1,55 @@
+identity:
+  name: search_poi
+  author: rockcola001
+  label:
+    en_US: Search POI
+    zh_Hans: 搜索 POI
+description:
+  human:
+    en_US: Search map POIs for route planning.
+    zh_Hans: 搜索地图 POI，用于路线规划。
+  llm: Search real map POIs. Use this before creating or adding spots; do not invent coordinates.
+parameters:
+  - name: accessToken
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Token
+      zh_Hans: 访问令牌
+    form: form
+  - name: keyword
+    type: string
+    required: true
+    label:
+      en_US: Keyword
+      zh_Hans: 关键词
+    human_description:
+      en_US: POI keyword or place name.
+      zh_Hans: POI 关键词或地点名称。
+    llm_description: Place name or POI keyword to search.
+    form: llm
+  - name: city
+    type: string
+    required: false
+    label:
+      en_US: City
+      zh_Hans: 城市
+    human_description:
+      en_US: Optional city hint.
+      zh_Hans: 可选城市提示。
+    llm_description: Optional city hint to narrow search.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Maximum number of POIs.
+      zh_Hans: 最多返回的 POI 数量。
+    llm_description: Optional result count from 1 to 25.
+    form: llm
+extra:
+  python:
+    source: tools/search_poi.py

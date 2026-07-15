@@ -1,0 +1,40 @@
+identity:
+  author: rockcola001
+  name: routebook
+  label:
+    en_US: RouteBook
+    zh_Hans: AI自驾喵路书
+  description:
+    en_US: RouteBook planning and editing tools.
+    zh_Hans: 路书查询、规划和编辑工具。
+  icon: icon.svg
+  tags:
+    - travel
+credentials_for_provider:
+  routebook_mcp_url:
+    type: text-input
+    required: true
+    label:
+      en_US: RouteBook MCP URL
+      zh_Hans: RouteBook MCP 地址
+    default: https://trip.oetnn.cn/api/mcp/routebook
+    placeholder:
+      en_US: https://trip.oetnn.cn/api/mcp/routebook
+      zh_Hans: https://trip.oetnn.cn/api/mcp/routebook
+    help:
+      en_US: Full URL of the RouteBook Streamable HTTP MCP endpoint.
+      zh_Hans: RouteBook Streamable HTTP MCP 入口完整地址。
+tools:
+  - tools/list_routebooks.yaml
+  - tools/get_routebook.yaml
+  - tools/search_poi.yaml
+  - tools/compute_driving_route.yaml
+  - tools/fetch_xhs.yaml
+  - tools/create_routebook.yaml
+  - tools/update_routebook_meta.yaml
+  - tools/apply_routebook_patch.yaml
+  - tools/get_travel_preferences.yaml
+  - tools/set_travel_preferences.yaml
+extra:
+  python:
+    source: provider/routebook.py
